@@ -1,0 +1,51 @@
+{
+  "test": "2015-01-02 to 2025-10-23",
+  "test_days": 2719,
+  "up_day_rate_test": 0.5476278043398308,
+  "up_day_rate_train": 0.5392976588628763,
+  "always_up_accuracy": 0.5476278043398308,
+  "models": {
+    "rf": {
+      "accuracy": 0.5443177638837808,
+      "p_vs_coin": 2.0574649567382347e-06,
+      "p_vs_always_up_binomial": 0.30659060092844753,
+      "mcnemar_vs_always_up": {
+        "model_only_right": 185,
+        "always_up_only_right": 194,
+        "p": 0.6811774277529947
+      },
+      "auc": 0.5145396866997549,
+      "share_predicted_up": 0.8606105185730047
+    },
+    "logit": {
+      "accuracy": 0.5472600220669364,
+      "p_vs_coin": 4.4854433958058866e-07,
+      "p_vs_always_up_binomial": 0.20795418033420848,
+      "mcnemar_vs_always_up": {
+        "model_only_right": 55,
+        "always_up_only_right": 56,
+        "p": 1.0
+      },
+      "auc": 0.5019148552801849,
+      "share_predicted_up": 0.9591761677087164
+    }
+  },
+  "trading": {
+    "Buy and hold": {
+      "cagr": 0.13600010863632095,
+      "vol": 0.17875392616583521,
+      "sharpe": 0.8031236294144648,
+      "max_drawdown": -0.337172456076141
+    },
+    "Random forest timing": {
+      "cagr": 0.09921271216481475,
+      "vol": 0.1691287312172155,
+      "sharpe": 0.6441557452457793,
+      "max_drawdown": -0.3371724560761412
+    },
+    "sharpe_test": {
+      "diff": -0.15899712501951113,
+      "p": 0.095
+    }
+  }
+}
