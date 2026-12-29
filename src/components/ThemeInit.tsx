@@ -2,6 +2,7 @@
 // wrong theme. Runs as an inline script since it must execute pre-hydration.
 const themeInitScript = `
 (function () {
+  document.documentElement.classList.add("js");
   try {
     var stored = localStorage.getItem("theme");
     var prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;

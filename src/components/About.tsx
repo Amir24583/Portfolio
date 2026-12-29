@@ -1,23 +1,25 @@
 import { profile } from "@/data/profile";
+import { SectionHeading } from "./SectionHeading";
 
 export function About() {
   return (
-    <section id="about" className="mx-auto max-w-4xl px-6 py-16">
-      <h2 className="mb-6 font-mono text-sm font-semibold uppercase tracking-wider text-zinc-500 dark:text-zinc-500">
-        About
-      </h2>
-      <p className="max-w-2xl text-lg leading-relaxed text-zinc-700 dark:text-zinc-300">
-        {profile.bio}
-      </p>
-      <div className="mt-8 flex flex-wrap gap-2">
-        {profile.skills.map((skill) => (
-          <span
-            key={skill}
-            className="rounded-full border border-black/10 px-3 py-1 text-sm text-zinc-700 dark:border-white/10 dark:text-zinc-300"
-          >
-            {skill}
-          </span>
-        ))}
+    <section id="about" className="mx-auto max-w-5xl scroll-mt-20 px-6 py-20">
+      <SectionHeading index="01" title="About" />
+      <div className="reveal grid gap-10 md:grid-cols-[1.4fr_1fr]">
+        <p className="text-lg leading-relaxed text-zinc-700 dark:text-zinc-300">{profile.bio}</p>
+        <div>
+          <p className="mb-3 font-mono text-xs uppercase tracking-wider text-zinc-500">Toolbox</p>
+          <div className="flex flex-wrap gap-2">
+            {profile.skills.map((skill) => (
+              <span
+                key={skill}
+                className="rounded-md border border-black/10 bg-zinc-50 px-2.5 py-1 font-mono text-xs text-zinc-700 dark:border-white/10 dark:bg-zinc-900 dark:text-zinc-300"
+              >
+                {skill}
+              </span>
+            ))}
+          </div>
+        </div>
       </div>
     </section>
   );
