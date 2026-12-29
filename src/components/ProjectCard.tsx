@@ -3,10 +3,19 @@ import type { Project } from "@/data/projects";
 import { CardArt } from "./CardArt";
 import { ExternalLinkIcon, GithubIcon } from "./icons";
 
-export function ProjectCard({ project, compact = false }: { project: Project; compact?: boolean }) {
+export function ProjectCard({
+  project,
+  compact = false,
+  spotlight = false,
+}: {
+  project: Project;
+  compact?: boolean;
+  spotlight?: boolean;
+}) {
+  const artHeight = spotlight ? "h-56 lg:h-auto lg:min-h-72 lg:w-[55%]" : compact ? "h-24" : "h-36";
   return (
-    <article className="group relative flex flex-col overflow-hidden rounded-2xl border border-black/10 bg-white transition duration-300 hover:-translate-y-1 hover:border-indigo-500/30 hover:shadow-xl hover:shadow-indigo-500/10 dark:border-white/10 dark:bg-zinc-900/60 dark:hover:border-cyan-400/30 dark:hover:shadow-cyan-500/5">
-      <div className={`relative w-full overflow-hidden ${compact ? "h-24" : "h-36"}`}>
+    <article className={`reveal group relative flex flex-col ${spotlight ? "sm:col-span-2 lg:col-span-3 lg:flex-row" : ""} overflow-hidden rounded-2xl border border-black/10 bg-white transition duration-300 hover:-translate-y-1 hover:border-indigo-500/30 hover:shadow-xl hover:shadow-indigo-500/10 dark:border-white/10 dark:bg-zinc-900/60 dark:hover:border-cyan-400/30 dark:hover:shadow-cyan-500/5`}>
+      <div className={`relative w-full shrink-0 overflow-hidden ${artHeight}`}>
         {project.image ? (
           <Image src={project.image} alt={`${project.title} preview`} fill className="object-cover" />
         ) : (
@@ -21,9 +30,26 @@ export function ProjectCard({ project, compact = false }: { project: Project; co
           </span>
         )}
       </div>
-      <div className="flex flex-1 flex-col gap-3 p-5">
-        <h3 className="font-semibold tracking-tight text-zinc-900 dark:text-zinc-100">{project.title}</h3>
-        <p className="flex-1 text-sm leading-relaxed text-zinc-600 dark:text-zinc-400">{project.description}</p>
+      <div className={`flex flex-1 flex-col gap-3 ${spotlight ? "p-6 lg:p-8" : "p-5"}`}>
+        {spotlight && (
+          <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-indigo-600 dark:text-cyan-400">
+            Spotlight
+          </p>
+        )}
+        <h3
+          className={`tracking-tight text-zinc-900 dark:text-zinc-100 ${
+            spotlight ? "font-serif text-4xl" : "font-semibold"
+          }`}
+        >
+          {project.title}
+        </h3>
+        <p
+          className={`flex-1 leading-relaxed text-zinc-600 dark:text-zinc-400 ${
+            spotlight ? "text-base" : "text-sm"
+          }`}
+        >
+          {project.description}
+        </p>
         <div className="flex flex-wrap gap-1.5 pt-1">
           {project.tags.map((tag) => (
             <span

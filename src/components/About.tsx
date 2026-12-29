@@ -5,7 +5,7 @@ export function About() {
   return (
     <section id="about" className="mx-auto max-w-5xl scroll-mt-20 px-6 py-20">
       <SectionHeading index="01" title="About" />
-      <div className="grid gap-10 md:grid-cols-[1.4fr_1fr]">
+      <div className="reveal grid gap-10 md:grid-cols-[1.4fr_1fr]">
         <p className="text-lg leading-relaxed text-zinc-700 dark:text-zinc-300">{profile.bio}</p>
         <div>
           <p className="mb-3 font-mono text-xs uppercase tracking-wider text-zinc-500">Toolbox</p>
