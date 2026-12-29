@@ -11,6 +11,8 @@ export type Project = {
   liveUrl?: string;
   repoUrl?: string;
   featured?: boolean;
+  // Shown instead of a Code link, e.g. for private repos.
+  status?: string;
 };
 
 export const projects: Project[] = [
@@ -80,6 +82,33 @@ export const projects: Project[] = [
     featured: true,
   },
   {
+    title: "moneybot",
+    description:
+      "Risk-managed automated trading system for a Schwab account: position sizing, broker-side stops, a daily loss circuit breaker and paper trading, plus an agent research lab that tests trading ideas on decades of data before anything trades.",
+    tags: ["Python", "Docker", "Quant research", "AI agents"],
+    gradient: "from-green-500 to-emerald-700",
+    status: "In progress",
+    featured: true,
+  },
+  {
+    title: "EyesEverywhere",
+    description:
+      "Live 3D globe built on Cesium with a plugin SDK and an MCP server, showing live layers such as flights and satellites.",
+    tags: ["TypeScript", "Next.js", "Cesium", "MCP"],
+    gradient: "from-blue-600 to-indigo-800",
+    status: "In progress",
+    featured: true,
+  },
+  {
+    title: "OneNote to Obsidian",
+    description:
+      "Converter that moves OneNote notebooks into Obsidian and keeps syncing: every page becomes a linked Markdown note, with section hubs and searchable PDFs.",
+    tags: ["PowerShell", "OneNote", "Obsidian"],
+    gradient: "from-purple-500 to-fuchsia-600",
+    status: "In progress",
+    featured: true,
+  },
+  {
     title: "Projectile Motion",
     description:
       "Physics honors project (PHYS 195): computes time of flight, range, max height and impact velocity from derived equations and plots height over time.",
@@ -134,5 +163,21 @@ export const projects: Project[] = [
     tags: ["TypeScript", "React", "Vite"],
     gradient: "from-teal-500 to-cyan-600",
     repoUrl: "https://github.com/Amir24583/OpenTrader",
+  },
+  {
+    title: "Market Research",
+    description:
+      "Free market data for equities, crypto, forex and macro pulled into one normalized shape, with incremental backfill, live streaming and data-quality checks.",
+    tags: ["Python", "Data pipelines"],
+    gradient: "from-emerald-400 to-cyan-600",
+    status: "In progress",
+  },
+  {
+    title: "First SDL Game",
+    description:
+      "My first C++ game, built with SDL.",
+    tags: ["C++", "SDL"],
+    gradient: "from-blue-500 to-cyan-500",
+    status: "In progress",
   },
 ];
