@@ -13,7 +13,7 @@ export function Quant() {
         past, frozen, and judged on years it never saw against the hardest simple baseline.
         Some results hold up. Some don&apos;t, and the write-ups show exactly why.
       </p>
-      <ol className="divide-y divide-black/5 overflow-hidden rounded-2xl border border-black/10 dark:divide-white/5 dark:border-white/10">
+      <ol className="reveal divide-y divide-black/5 overflow-hidden rounded-2xl border border-black/10 dark:divide-white/5 dark:border-white/10">
         {quantProjects.map((p) => (
           <li key={p.slug}>
             <Link

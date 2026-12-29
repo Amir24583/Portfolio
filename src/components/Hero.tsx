@@ -2,6 +2,7 @@ import { profile } from "@/data/profile";
 import { projects } from "@/data/projects";
 import { quantProjects } from "@/data/quant";
 import { HeroArt } from "./HeroArt";
+import { SplitText } from "./SplitText";
 import { GithubIcon, LinkedInIcon, MailIcon } from "./icons";
 
 export function Hero() {
@@ -13,7 +14,7 @@ export function Hero() {
   return (
     <section id="top" className="relative isolate -mt-[60px] overflow-hidden">
       <HeroArt />
-      <div className="mx-auto flex max-w-5xl flex-col gap-7 px-6 pb-28 pt-36 sm:pt-48">
+      <div className="hero-content mx-auto flex max-w-5xl flex-col gap-7 px-6 pb-28 pt-36 sm:pt-48">
         <p className="inline-flex w-fit items-center gap-2 rounded-full border border-black/10 bg-white/70 px-3 py-1 font-mono text-xs text-zinc-600 backdrop-blur dark:border-white/10 dark:bg-black/40 dark:text-zinc-400">
           <span className="relative flex size-2">
             <span className="absolute inline-flex size-full animate-ping rounded-full bg-emerald-400 opacity-60" />
@@ -22,7 +23,7 @@ export function Hero() {
           {profile.location}
         </p>
         <h1 className="max-w-3xl text-5xl font-semibold tracking-tight text-zinc-900 sm:text-7xl dark:text-zinc-50">
-          Hi, I&apos;m {profile.name.split(" ")[0]}.
+          <SplitText text={`Hi, I'm ${profile.name.split(" ")[0]}.`} />
           <span className="mt-3 block pb-1 font-serif text-4xl font-normal italic tracking-normal sm:text-5xl bg-gradient-to-r from-indigo-600 via-violet-600 to-cyan-500 bg-clip-text text-transparent dark:from-indigo-400 dark:via-violet-400 dark:to-cyan-300">
             Software &amp; cybersecurity engineer.
           </span>

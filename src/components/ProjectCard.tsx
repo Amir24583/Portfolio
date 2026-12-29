@@ -19,7 +19,7 @@ export function ProjectCard({
         {project.image ? (
           <Image src={project.image} alt={`${project.title} preview`} fill className="object-cover" />
         ) : (
-          <div className="absolute inset-0 transition duration-700 group-hover:scale-105">
+          <div className="wipe absolute inset-0 transition duration-700 group-hover:scale-105">
             <CardArt name={project.title} />
           </div>
         )}

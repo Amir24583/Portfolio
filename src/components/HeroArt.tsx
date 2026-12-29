@@ -44,6 +44,16 @@ export function HeroArt() {
     build();
     if (!reduced) raf = requestAnimationFrame(loop);
 
+    // scroll-out: copy lifts and fades while the field keeps flowing
+    const section = canvas.parentElement;
+    const onScroll = () => {
+      if (!section || reduced) return;
+      const p = Math.max(0, Math.min(1, window.scrollY / (section.offsetHeight * 0.75)));
+      section.style.setProperty("--hp", p.toFixed(3));
+    };
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+
     const io = new IntersectionObserver(([e]) => (visible = e.isIntersecting));
     io.observe(canvas);
     const ro = new ResizeObserver(() => build());
@@ -65,6 +75,7 @@ export function HeroArt() {
       mo.disconnect();
       window.removeEventListener("pointermove", onMove);
       document.removeEventListener("pointerleave", onLeave);
+      window.removeEventListener("scroll", onScroll);
     };
   }, [seed]);
 
