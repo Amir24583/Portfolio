@@ -57,6 +57,12 @@ export function ProjectCard({ project }: { project: Project }) {
               Code
             </a>
           )}
+          {project.status && (
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-amber-100 px-2.5 py-1 text-xs font-medium text-amber-800 dark:bg-amber-500/15 dark:text-amber-300">
+              <span className="size-1.5 rounded-full bg-current" />
+              {project.status}
+            </span>
+          )}
         </div>
       </div>
     </div>
